@@ -135,6 +135,147 @@ def build_body(cfg, d):
         elif t == 'faq': parts.append(build_faq(sec, d))
     return '\n'.join(parts)
 
+REL_ITEMS = [
+    ('wind-power-cable.html', 'rel.i1', 'rel.d1'),
+    ('solar-pv-cable.html', 'rel.i2', 'rel.d2'),
+    ('data-center-power.html', 'rel.i3', 'rel.d3'),
+    ('offshore-wind-cable.html', 'rel.i4', 'rel.d4'),
+    ('ai-campus-power.html', 'rel.i5', 'rel.d5'),
+    ('ai-computing.html', 'rel.i6', 'rel.d6'),
+]
+
+REL = {
+'en': {
+ 'rel.title': 'Related Product Pages',
+ 'rel.p': 'Compare the cable construction for your application — each page covers the standards, ratings and procurement checks that matter at the quotation stage.',
+ 'rel.i1': 'Wind Power Cables', 'rel.d1': 'Tower torsion-flexible, 26/35 kV collector, −40 °C, 25-year design life',
+ 'rel.i2': 'Solar PV Cables', 'rel.d2': 'H1Z2Z2-K / PV1-F, XLPO insulation, 1500 V DC, EN 50618',
+ 'rel.i3': 'Data Center Power', 'rel.d3': '35 kV incoming feeder, A/B dual path, LSZH, IEC 60331',
+ 'rel.i4': 'Offshore Wind Cables', 'rel.d4': 'Water-blocked, corrugated sheath, steel wire armour',
+ 'rel.i5': 'AI Compute Campus Power', 'rel.d5': 'Campus 35 kV infeed down to 130 kW+ GPU rack feeders',
+ 'rel.i6': 'AI Computing Cable Overview', 'rel.d6': '35 kV cables for AI computing and high-density halls',
+},
+'zh': {
+ 'rel.title': '相关产品页',
+ 'rel.p': '按应用场景对比电缆结构——每页都列出报价阶段真正要核验的标准、规格与采购要点。',
+ 'rel.i1': '风电电缆', 'rel.d1': '塔筒耐扭、26/35kV 集电、-40℃、25 年设计寿命',
+ 'rel.i2': '光伏电缆', 'rel.d2': 'H1Z2Z2-K / PV1-F、XLPO 绝缘、1500V 直流、EN 50618',
+ 'rel.i3': '数据中心供电电缆', 'rel.d3': '35kV 进线、A/B 双路、LSZH、IEC 60331',
+ 'rel.i4': '海上风电电缆', 'rel.d4': '纵向阻水、皱纹护套、镀锌钢丝铠装',
+ 'rel.i5': 'AI 算力园区供电', 'rel.d5': '园区 35kV 进线直至 130kW+ GPU 机柜馈线',
+ 'rel.i6': '算力电缆总览', 'rel.d6': 'AI 算力与高密度机房用 35kV 电缆',
+},
+'ru': {
+ 'rel.title': 'Смежные страницы продукции',
+ 'rel.p': 'Сравните конструкцию кабеля по применению — на каждой странице нормы, параметры и проверки, важные на этапе котировки.',
+ 'rel.i1': 'Кабели для ветроэнергетики', 'rel.d1': 'Стойкость к кручению в башне, сбор 26/35 кВ, −40 °C, срок 25 лет',
+ 'rel.i2': 'Солнечные кабели', 'rel.d2': 'H1Z2Z2-K / PV1-F, изоляция XLPO, 1500 В DC, EN 50618',
+ 'rel.i3': 'Питание ЦОД', 'rel.d3': 'Ввод 35 кВ, пути A/B, LSZH, IEC 60331',
+ 'rel.i4': 'Кабели для морского ветра', 'rel.d4': 'Водоблокировка, гофрированная оболочка, стальная броня',
+ 'rel.i5': 'Питание ИИ-кампуса', 'rel.d5': 'Ввод 35 кВ кампуса до фидеров стоек 130 кВт+',
+ 'rel.i6': 'Обзор кабелей для ИИ', 'rel.d6': 'Кабели 35 кВ для ИИ и плотных залов',
+},
+'es': {
+ 'rel.title': 'Páginas de producto relacionadas',
+ 'rel.p': 'Compare la construcción del cable según la aplicación — cada página incluye normas, prestaciones y controles de compra relevantes al cotizar.',
+ 'rel.i1': 'Cables para eólica', 'rel.d1': 'Torsión en torre, colector 26/35 kV, −40 °C, vida útil 25 años',
+ 'rel.i2': 'Cables fotovoltaicos', 'rel.d2': 'H1Z2Z2-K / PV1-F, aislamiento XLPO, 1500 V DC, EN 50618',
+ 'rel.i3': 'Potencia para data center', 'rel.d3': 'Acometida 35 kV, rutas A/B, LSZH, IEC 60331',
+ 'rel.i4': 'Cables para eólica marina', 'rel.d4': 'Bloqueo de agua, cubierta corrugada, armadura de acero',
+ 'rel.i5': 'Potencia de campus de IA', 'rel.d5': 'Acometida 35 kV del campus a racks GPU de 130 kW+',
+ 'rel.i6': 'Panorama de cables para IA', 'rel.d6': 'Cables 35 kV para IA y salas de alta densidad',
+},
+'ar': {
+ 'rel.title': 'صفحات منتجات ذات صلة',
+ 'rel.p': 'قارن بنية الكابل حسب التطبيق — كل صفحة تشمل المعايير والتصنيفات ونقاط التحقق المهمة عند التسعير.',
+ 'rel.i1': 'كابلات طاقة الرياح', 'rel.d1': 'تحمل الالتواء في البرج، مجمع 26/35 ك.ف، −40 °م، عمر 25 عاماً',
+ 'rel.i2': 'كابلات الطاقة الشمسية', 'rel.d2': 'H1Z2Z2-K / PV1-F، عزل XLPO، 1500 فولت DC، EN 50618',
+ 'rel.i3': 'طاقة مراكز البيانات', 'rel.d3': 'دخول 35 ك.ف، مساران A/B، LSZH، IEC 60331',
+ 'rel.i4': 'كابلات الرياح البحرية', 'rel.d4': 'حجب الماء، غلاف مموج، تسليح فولاذي',
+ 'rel.i5': 'طاقة مجمع الذكاء الاصطناعي', 'rel.d5': 'دخول 35 ك.ف للمجمع حتى مغذيات رفوف 130 ك.و+',
+ 'rel.i6': 'نظرة عامة على كابلات الذكاء الاصطناعي', 'rel.d6': 'كابلات 35 ك.ف للذكاء الاصطناعي والقاعات عالية الكثافة',
+},
+'fr': {
+ 'rel.title': 'Pages produits associées',
+ 'rel.p': 'Comparez la construction du câble selon l\u2019application — chaque page donne les normes, caractéristiques et points de contrôle utiles au devis.',
+ 'rel.i1': 'Câbles éoliens', 'rel.d1': 'Torsion en tour, collecteur 26/35 kV, −40 °C, durée de vie 25 ans',
+ 'rel.i2': 'Câbles photovoltaïques', 'rel.d2': 'H1Z2Z2-K / PV1-F, isolation XLPO, 1500 V DC, EN 50618',
+ 'rel.i3': 'Alimentation data center', 'rel.d3': 'Arrivée 35 kV, chemins A/B, LSZH, IEC 60331',
+ 'rel.i4': 'Câbles éoliens en mer', 'rel.d4': 'Étanchéité à l\u2019eau, gaine ondulée, armure acier',
+ 'rel.i5': 'Alimentation campus IA', 'rel.d5': 'Arrivée 35 kV du campus aux feeders racks 130 kW+',
+ 'rel.i6': 'Panorama câbles IA', 'rel.d6': 'Câbles 35 kV pour IA et salles haute densité',
+},
+'de': {
+ 'rel.title': 'Verwandte Produktseiten',
+ 'rel.p': 'Vergleichen Sie den Kabelaufbau nach Anwendung — jede Seite nennt Normen, Werte und Prüfpunkte, die beim Angebot zählen.',
+ 'rel.i1': 'Windkraftkabel', 'rel.d1': 'Turm-Torsionsfestigkeit, 26/35-kV-Sammler, −40 °C, 25 Jahre',
+ 'rel.i2': 'Solarkabel', 'rel.d2': 'H1Z2Z2-K / PV1-F, XLPO-Isolierung, 1500 V DC, EN 50618',
+ 'rel.i3': 'Rechenzentrumsstrom', 'rel.d3': '35-kV-Einspeisung, A/B-Pfade, LSZH, IEC 60331',
+ 'rel.i4': 'Offshore-Windkabel', 'rel.d4': 'Wasserblockierung, Wellmantel, Stahldrahtbewehrung',
+ 'rel.i5': 'KI-Campus-Stromversorgung', 'rel.d5': '35-kV-Campus-Einspeisung bis 130-kW+-Rackfeeder',
+ 'rel.i6': 'KI-Kabel im Überblick', 'rel.d6': '35-kV-Kabel für KI und Hochdichtesäle',
+},
+'uk': {
+ 'rel.title': 'Суміжні сторінки продукції',
+ 'rel.p': 'Порівняйте конструкцію кабелю за застосуванням — на кожній сторінці норми, параметри й перевірки, важливі під час котирування.',
+ 'rel.i1': 'Кабелі для вітроенергетики', 'rel.d1': 'Стійкість до кручення в башті, збір 26/35 кВ, −40 °C, 25 років',
+ 'rel.i2': 'Сонячні кабелі', 'rel.d2': 'H1Z2Z2-K / PV1-F, ізоляція XLPO, 1500 В DC, EN 50618',
+ 'rel.i3': 'Живлення ЦОД', 'rel.d3': 'Ввід 35 кВ, шляхи A/B, LSZH, IEC 60331',
+ 'rel.i4': 'Кабелі для морського вітру', 'rel.d4': 'Водоблок, гофрована оболонка, сталева броня',
+ 'rel.i5': 'Живлення ШІ-кампусу', 'rel.d5': 'Ввід 35 кВ кампусу до фідерів стійок 130 кВт+',
+ 'rel.i6': 'Огляд кабелів для ШІ', 'rel.d6': 'Кабелі 35 кВ для ШІ та щільних залів',
+},
+'tr': {
+ 'rel.title': 'İlgili Ürün Sayfaları',
+ 'rel.p': 'Uygulamaya göre kablo yapısını karşılaştırın — her sayfa teklif aşamasında önemli standartları, değerleri ve kontrolleri verir.',
+ 'rel.i1': 'Rüzgâr Kabloları', 'rel.d1': 'Kule burulma dayanımı, 26/35 kV toplayıcı, −40 °C, 25 yıl ömür',
+ 'rel.i2': 'Güneş Kabloları', 'rel.d2': 'H1Z2Z2-K / PV1-F, XLPO yalıtım, 1500 V DC, EN 50618',
+ 'rel.i3': 'Veri Merkezi Gücü', 'rel.d3': '35 kV giriş, A/B yollar, LSZH, IEC 60331',
+ 'rel.i4': 'Denizüstü Rüzgâr Kabloları', 'rel.d4': 'Su blokajı, oluklu kılıf, çelik tel zırh',
+ 'rel.i5': 'AI Kampüs Gücü', 'rel.d5': 'Kampüs 35 kV girişinden 130 kW+ GPU raf beslemesine',
+ 'rel.i6': 'AI Kablo Genel Bakış', 'rel.d6': 'AI ve yüksek yoğunluklu salonlar için 35 kV kablolar',
+},
+'pt': {
+ 'rel.title': 'Páginas de produto relacionadas',
+ 'rel.p': 'Compare a construção do cabo por aplicação — cada página traz normas, valores e verificações relevantes na cotação.',
+ 'rel.i1': 'Cabos para eólica', 'rel.d1': 'Torção na torre, coletor 26/35 kV, −40 °C, vida de 25 anos',
+ 'rel.i2': 'Cabos fotovoltaicos', 'rel.d2': 'H1Z2Z2-K / PV1-F, isolação XLPO, 1500 V DC, EN 50618',
+ 'rel.i3': 'Energia para data center', 'rel.d3': 'Entrada 35 kV, caminhos A/B, LSZH, IEC 60331',
+ 'rel.i4': 'Cabos para eólica offshore', 'rel.d4': 'Bloqueio de água, cobertura corrugada, armadura de aço',
+ 'rel.i5': 'Energia de campus de IA', 'rel.d5': 'Entrada 35 kV do campus aos alimentadores de rack 130 kW+',
+ 'rel.i6': 'Visão geral de cabos para IA', 'rel.d6': 'Cabos 35 kV para IA e salas de alta densidade',
+},
+'mn': {
+ 'rel.title': 'Холбоотой бүтээгдэхүүний хуудас',
+ 'rel.p': 'Хэрэглээгээр кабелийн бүтцийг харьцуулна — хуудас бүрт үнийн саналд чухал стандарт, үзүүлэлт, шалгалтыг жагсаав.',
+ 'rel.i1': 'Салхины эрчим хүчний кабель', 'rel.d1': 'Цамхагийн эргэлтийг тэсвэрлэх, 26/35 кВ хураагуур, −40 °C, 25 жил',
+ 'rel.i2': 'Нарны кабель', 'rel.d2': 'H1Z2Z2-K / PV1-F, XLPO тусгаарлагч, 1500 В DC, EN 50618',
+ 'rel.i3': 'Өгөгдлийн төвийн цахилгаан', 'rel.d3': '35 кВ оролт, A/B зам, LSZH, IEC 60331',
+ 'rel.i4': 'Далайн салхины кабель', 'rel.d4': 'Усны блок, долгионт бүрхүүл, ган утас хуяг',
+ 'rel.i5': 'AI кампусын цахилгаан', 'rel.d5': 'Кампусын 35 кВ оролтоос 130 кВт+ GPU тавиурын тэжээл',
+ 'rel.i6': 'AI кабелийн тойм', 'rel.d6': 'AI ба өндөр нягтралтай залд зориулсан 35 кВ кабель',
+},
+}
+
+def build_related(cfg):
+    d = REL['en']
+    out = ['<section class="section">',
+           '  <div class="container">',
+           f'    <h2 data-i18n="rel.title">{d["rel.title"]}</h2>',
+           f'    <p data-i18n="rel.p">{d["rel.p"]}</p>',
+           '    <div class="grid">']
+    for href, kt, kd in REL_ITEMS:
+        if href == cfg['file']:
+            continue
+        out.append(f'''      <a class="card" href="https://ouzcable.com/{href}" style="text-decoration:none;display:block;color:inherit">
+        <div class="t" data-i18n="{kt}">{d[kt]}</div>
+        <div class="d" data-i18n="{kd}">{d[kd]}</div>
+        <div style="margin-top:12px;color:var(--copper);font-size:13px;letter-spacing:.08em">→</div>
+      </a>''')
+    out.append('    </div>\n  </div>\n</section>')
+    return '\n'.join(out)
+
+
 def build(cfg, data_module):
     style, topbar, contact, footer, applyjs = load_src()
     common = extract_common_i18n(load_src()[0] and open(SRC, encoding='utf-8').read())
@@ -145,6 +286,7 @@ def build(cfg, data_module):
     for lang in langs:
         d = dict(data_module.I18N.get(lang, {}))
         d.update(common[lang])
+        d.update(REL[lang])
         merged[lang] = d
 
     # head
@@ -180,7 +322,7 @@ def build(cfg, data_module):
 {{"@context":"https://schema.org","@type":"Article","headline":"{cfg['ld_headline']}","url":"https://ouzcable.com/{cfg['file']}","author":{{"@type":"Organization","name":"OUZHI Cable","alternateName":"欧智电缆"}},"publisher":{{"@type":"Organization","name":"OUZHI Cable","logo":"https://ouzcable.com/logo-en.png"}},"description":"{cfg['ld_desc']}","mainEntity":{{"@type":"Organization","name":"OUZHI Cable","email":"info@ouzcable.com","telephone":"+998998516999"}}}}
 </script>'''
 
-    page = head + topbar + '\n' + body + contact + '\n' + footer + '\n' + new_script + '\n' + ld + '\n</body>\n</html>\n'
+    page = head + topbar + '\n' + body + build_related(cfg) + '\n' + contact + '\n' + footer + '\n' + new_script + '\n' + ld + '\n</body>\n</html>\n'
     out = cfg['file']
     open(out, 'w', encoding='utf-8').write(page)
     print('written', out, len(page), 'bytes')
