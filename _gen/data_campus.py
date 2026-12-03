@@ -2,6 +2,7 @@
 """ai-campus-power.html — AI Compute Campus Power Solution, 11 languages."""
 
 CFG = {
+    'langs': ['en','ru','es','ar','zh','fr','uk','tr','de','pt','mn'],
     'file': 'ai-campus-power.html',
     'cta2_href': 'https://ouzcable.com/export.html',
     'title': 'AI Compute Campus Power | 35 kV Cable Solution for GPU Clusters — OUZHI Cable 欧智电缆',

@@ -2,6 +2,7 @@
 """solar-pv-cable.html — Solar PV Cables, 11 languages."""
 
 CFG = {
+    'langs': ['en','ru','es','ar','zh','fr','uk','tr','de','pt','mn'],
     'file': 'solar-pv-cable.html',
     'cta2_href': 'https://ouzcable.com/export.html',
     'title': 'Solar PV Cables | H1Z2Z2-K 1500V DC PV Cable Manufacturer — OUZHI Cable 欧智电缆',

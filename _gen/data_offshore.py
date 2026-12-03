@@ -2,6 +2,7 @@
 """offshore-wind-cable.html — Offshore Wind Cables, 11 languages."""
 
 CFG = {
+    'langs': ['en','ru','es','ar','zh','fr','uk','tr','de','pt','mn'],
     'file': 'offshore-wind-cable.html',
     'cta2_href': 'https://ouzcable.com/export.html',
     'title': 'Offshore Wind Cables | 35 kV Submarine Array Cable Manufacturer — OUZHI Cable 欧智电缆',

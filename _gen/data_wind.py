@@ -2,6 +2,7 @@
 """wind-power-cable.html — Wind Power Cables, 11 languages."""
 
 CFG = {
+    'langs': ['en','ru','es','ar','zh','fr','uk','tr','de','pt','mn'],
     'file': 'wind-power-cable.html',
     'cta2_href': 'https://ouzcable.com/export.html',
     'title': 'Wind Power Cables | 35 kV Wind Farm Cable Manufacturer — OUZHI Cable 欧智电缆',

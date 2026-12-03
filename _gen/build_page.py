@@ -5,6 +5,7 @@ and the contact/footer i18n keys from it."""
 import json, re, sys
 
 SRC = 'ai-computing.html'
+LANGS = ['en','ru','es','ar','zh','fr','uk','tr','de','pt','mn','it','nl','pl']
 
 def load_src():
     html = open(SRC, encoding='utf-8').read()
@@ -19,7 +20,7 @@ def extract_common_i18n(html):
     """Extract contact.* + cta.email/phone/whatsapp/telegram + footer.* keys for 11 langs from ai-computing.html"""
     m = re.search(r'var I18N=.*?\n\};', html, re.S)
     js = m.group(0)
-    langs = ['en','ru','es','ar','zh','fr','uk','tr','de','pt','mn']
+    langs = LANGS
     common_keys = ['cta.email','cta.phone','cta.whatsapp','cta.telegram',
                    'contact.email','contact.phone','contact.whatsapp','contact.telegram',
                    'contact.hq','contact.hqval','contact.web','footer.back','footer.rights']
@@ -34,8 +35,14 @@ def extract_common_i18n(html):
             if pat:
                 d[k] = pat.group(1).replace('\\"', '"').replace('\\u2019', '\u2019').replace('\\u2018', '\u2018').replace('\\u2014', '\u2014').replace('\\u00e9', '\u00e9').replace('\\u00e8', '\u00e8').replace('\\u00e0', '\u00e0').replace('\\u00ee', '\u00ee').replace('\\u2019', '\u2019').replace('\\u2014', '\u2014')
             else:
-                print('MISSING common key', k, 'in', lang)
+                pass
         out[lang] = d
+    for lang in langs:
+        if lang in NEW_COMMON and not out.get(lang):
+            out[lang] = dict(NEW_COMMON[lang])
+        elif lang in NEW_COMMON:
+            for k, v in NEW_COMMON[lang].items():
+                out[lang].setdefault(k, v)
     return out
 
 def jsval(s):
@@ -134,6 +141,43 @@ def build_body(cfg, d):
         elif t == 'highlight': parts.append(build_highlight(sec, d))
         elif t == 'faq': parts.append(build_faq(sec, d))
     return '\n'.join(parts)
+
+
+NEW_COMMON = {
+'it': {
+ 'cta.email': 'Email: info@ouzcable.com', 'cta.phone': 'Telefono: +998 99 851 6999',
+ 'cta.whatsapp': 'WhatsApp: +998 99 851 6999', 'cta.telegram': 'Telegram: @H99G99',
+ 'contact.email': 'Email:', 'contact.phone': 'Telefono:', 'contact.whatsapp': 'WhatsApp:',
+ 'contact.telegram': 'Telegram:', 'contact.hq': 'Sede:', 'contact.hqval': 'Cina · Export mondiale',
+ 'contact.web': 'Sito web:', 'footer.back': '← Torna alla home di OUZHI Cable',
+ 'footer.rights': 'Tutti i diritti riservati.',
+},
+'nl': {
+ 'cta.email': 'E-mail: info@ouzcable.com', 'cta.phone': 'Telefoon: +998 99 851 6999',
+ 'cta.whatsapp': 'WhatsApp: +998 99 851 6999', 'cta.telegram': 'Telegram: @H99G99',
+ 'contact.email': 'E-mail:', 'contact.phone': 'Telefoon:', 'contact.whatsapp': 'WhatsApp:',
+ 'contact.telegram': 'Telegram:', 'contact.hq': 'Hoofdkantoor:', 'contact.hqval': 'China · Wereldwijde export',
+ 'contact.web': 'Website:', 'footer.back': '← Terug naar de OUZHI Cable-homepage',
+ 'footer.rights': 'Alle rechten voorbehouden.',
+},
+'pl': {
+ 'cta.email': 'E-mail: info@ouzcable.com', 'cta.phone': 'Telefon: +998 99 851 6999',
+ 'cta.whatsapp': 'WhatsApp: +998 99 851 6999', 'cta.telegram': 'Telegram: @H99G99',
+ 'contact.email': 'E-mail:', 'contact.phone': 'Telefon:', 'contact.whatsapp': 'WhatsApp:',
+ 'contact.telegram': 'Telegram:', 'contact.hq': 'Siedziba:', 'contact.hqval': 'Chiny · Eksport globalny',
+ 'contact.web': 'Strona:', 'footer.back': '← Powrót do strony głównej OUZHI Cable',
+ 'footer.rights': 'Wszelkie prawa zastrzeżone.',
+},
+}
+
+
+LANG_LABELS = {'en':'English','zh':'中文','ru':'Русский','ar':'العربية','fr':'Français','de':'Deutsch',
+               'uk':'Українська','es':'Español','tr':'Türkçe','pt':'Português','mn':'Монгол',
+               'it':'Italiano','nl':'Nederlands','pl':'Polski'}
+
+def rebuild_topbar(topbar, langs):
+    opts = '\n'.join(f'        <option value="{l}">{LANG_LABELS[l]}</option>' for l in langs)
+    return re.sub(r'(<select id="langSelect"[^>]*>).*?(</select>)', lambda m: m.group(1) + '\n' + opts + '\n      ' + m.group(2), topbar, flags=re.S)
 
 REL_ITEMS = [
     ('wind-power-cable.html', 'rel.i1', 'rel.d1'),
@@ -255,6 +299,36 @@ REL = {
  'rel.i5': 'AI кампусын цахилгаан', 'rel.d5': 'Кампусын 35 кВ оролтоос 130 кВт+ GPU тавиурын тэжээл',
  'rel.i6': 'AI кабелийн тойм', 'rel.d6': 'AI ба өндөр нягтралтай залд зориулсан 35 кВ кабель',
 },
+'it': {
+ 'rel.title': 'Pagine prodotto correlate',
+ 'rel.p': 'Confronta la costruzione del cavo per applicazione — ogni pagina elenca norme, prestazioni e verifiche utili in fase di offerta.',
+ 'rel.i1': 'Cavi per eolico', 'rel.d1': 'Torsione in torre, collettore 26/35 kV, −40 °C, vita 25 anni',
+ 'rel.i2': 'Cavi fotovoltaici', 'rel.d2': 'H1Z2Z2-K / PV1-F, isolamento XLPO, 1500 V DC, EN 50618',
+ 'rel.i3': 'Alimentazione data center', 'rel.d3': 'Ingresso 35 kV, percorsi A/B, LSZH, IEC 60331',
+ 'rel.i4': 'Cavi eolico offshore', 'rel.d4': 'Barriera all’acqua, guaina corrugata, armatura in acciaio',
+ 'rel.i5': 'Alimentazione campus IA', 'rel.d5': 'Ingresso 35 kV del campus fino ai feeder rack 130 kW+',
+ 'rel.i6': 'Panoramica cavi IA', 'rel.d6': 'Cavi 35 kV per IA e sale ad alta densità',
+},
+'nl': {
+ 'rel.title': 'Gerelateerde productpagina’s',
+ 'rel.p': 'Vergelijk de kabelconstructie per toepassing — elke pagina noemt normen, waarden en controles die bij de offerte tellen.',
+ 'rel.i1': 'Windkabels', 'rel.d1': 'Torsie in de toren, 26/35 kV collector, −40 °C, 25 jaar levensduur',
+ 'rel.i2': 'Zonnepaneelkabels', 'rel.d2': 'H1Z2Z2-K / PV1-F, XLPO-isolatie, 1500 V DC, EN 50618',
+ 'rel.i3': 'Datacenter-voeding', 'rel.d3': '35 kV invoer, A/B-paden, LSZH, IEC 60331',
+ 'rel.i4': 'Offshore-windkabels', 'rel.d4': 'Waterdicht, golvende mantel, staaldraadwapening',
+ 'rel.i5': 'AI-campusvoeding', 'rel.d5': '35 kV campusinvoer tot 130 kW+ GPU-rackfeeder',
+ 'rel.i6': 'Overzicht AI-kabels', 'rel.d6': '35 kV-kabels voor AI en hoogdichte zalen',
+},
+'pl': {
+ 'rel.title': 'Powiązane strony produktowe',
+ 'rel.p': 'Porównaj budowę kabla według zastosowania — każda strona podaje normy, parametry i kontrole ważne przy wycenie.',
+ 'rel.i1': 'Kable do energetyki wiatrowej', 'rel.d1': 'Odporność na skręcanie w wieży, 26/35 kV, −40 °C, 25 lat',
+ 'rel.i2': 'Kable fotowoltaiczne', 'rel.d2': 'H1Z2Z2-K / PV1-F, izolacja XLPO, 1500 V DC, EN 50618',
+ 'rel.i3': 'Zasilanie centrów danych', 'rel.d3': 'Wejście 35 kV, tory A/B, LSZH, IEC 60331',
+ 'rel.i4': 'Kable morskie wiatrowe', 'rel.d4': 'Blokada wody, powłoka karbowana, pancerz stalowy',
+ 'rel.i5': 'Zasilanie kampusu AI', 'rel.d5': 'Wejście 35 kV kampusu do zasilania racków 130 kW+',
+ 'rel.i6': 'Przegląd kabli AI', 'rel.d6': 'Kable 35 kV dla AI i sal o wysokiej gęstości',
+},
 }
 
 def build_related(cfg):
@@ -264,12 +338,16 @@ def build_related(cfg):
            f'    <h2 data-i18n="rel.title">{d["rel.title"]}</h2>',
            f'    <p data-i18n="rel.p">{d["rel.p"]}</p>',
            '    <div class="grid">']
-    for href, kt, kd in REL_ITEMS:
+    items = list(REL_ITEMS) + [(r['href'], r['key'], None) for r in cfg.get('related', [])]
+    en = cfg.get('_en', {})
+    for href, kt, kd in items:
         if href == cfg['file']:
             continue
+        t_val = d.get(kt) or en.get(kt, '')
+        d_val = (d.get(kd) or en.get(kd, '')) if kd else ''
         out.append(f'''      <a class="card" href="https://ouzcable.com/{href}" style="text-decoration:none;display:block;color:inherit">
-        <div class="t" data-i18n="{kt}">{d[kt]}</div>
-        <div class="d" data-i18n="{kd}">{d[kd]}</div>
+        <div class="t" data-i18n="{kt}">{t_val}</div>''' + (f'''
+        <div class="d" data-i18n="{kd}">{d_val}</div>''' if kd else '') + '''
         <div style="margin-top:12px;color:var(--copper);font-size:13px;letter-spacing:.08em">→</div>
       </a>''')
     out.append('    </div>\n  </div>\n</section>')
@@ -278,8 +356,9 @@ def build_related(cfg):
 
 def build(cfg, data_module):
     style, topbar, contact, footer, applyjs = load_src()
-    common = extract_common_i18n(load_src()[0] and open(SRC, encoding='utf-8').read())
-    langs = ['en','ru','es','ar','zh','fr','uk','tr','de','pt','mn']
+    common = extract_common_i18n(open(SRC, encoding='utf-8').read())
+    langs = cfg.get('langs') or LANGS
+    cfg['_en'] = data_module.I18N.get('en', {})
 
     # merge per-page i18n with common
     merged = {}
@@ -322,6 +401,7 @@ def build(cfg, data_module):
 {{"@context":"https://schema.org","@type":"Article","headline":"{cfg['ld_headline']}","url":"https://ouzcable.com/{cfg['file']}","author":{{"@type":"Organization","name":"OUZHI Cable","alternateName":"欧智电缆"}},"publisher":{{"@type":"Organization","name":"OUZHI Cable","logo":"https://ouzcable.com/logo-en.png"}},"description":"{cfg['ld_desc']}","mainEntity":{{"@type":"Organization","name":"OUZHI Cable","email":"info@ouzcable.com","telephone":"+998998516999"}}}}
 </script>'''
 
+    topbar = rebuild_topbar(topbar, langs)
     page = head + topbar + '\n' + body + build_related(cfg) + '\n' + contact + '\n' + footer + '\n' + new_script + '\n' + ld + '\n</body>\n</html>\n'
     out = cfg['file']
     open(out, 'w', encoding='utf-8').write(page)

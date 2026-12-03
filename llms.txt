@@ -28,6 +28,19 @@ Languages: the site runs in 11 languages — en, ru, es, ar, zh, fr, uk, tr, de,
 - [AI compute campus power](https://ouzcable.com/ai-campus-power.html): campus-level 26/35 kV infeed, multi-building MV distribution, 130 kW+ GPU rack feeders, liquid-cooling-ready ratings, harmonic and earthing coordination, staged expansion planning
 - [AI computing cable overview](https://ouzcable.com/ai-computing.html): 35 kV cables for AI computing and high-density data centers
 
+## Regional and application pages (2026-12)
+
+- [Italy & Southern Europe](https://ouzcable.com/italy-cable-market.html): Italy & Southern Europe — CPR CE marking, DoP, EN 50575, CEI 64-8, Genoa / La Spezia / Naples
+- [Poland & Central Europe](https://ouzcable.com/poland-cable-market.html): Poland & Central Europe — Baltic ports Gdansk / Gdynia, CPR + PN-HD 60364, landed-cost analysis
+- [Netherlands & Benelux](https://ouzcable.com/netherlands-cable-market.html): Netherlands & Benelux — Rotterdam / Antwerp, mixed containers, consignment stock, Amsterdam data corridor
+- [GCC & Gulf](https://ouzcable.com/gcc-cable-market.html): GCC & Gulf — SASO / SABER, ESMA, G-Mark, 55 °C derating, Jeddah / Dammam / Jebel Ali
+- [Egypt & North Africa](https://ouzcable.com/egypt-cable-market.html): Egypt & North Africa — EOS-referenced specification, desert derating, Benban solar, LC documents
+- [Saudi Vision 2030 & NEOM](https://ouzcable.com/saudi-vision2030-cable.html): Saudi Vision 2030 & NEOM — giga-project supply, SASO + SABER before arrival, 50 °C rating, phased release
+- [EV charging cable](https://ouzcable.com/ev-charging-cable.html): EV charging cable — EN 50620 / IEC 62893, 1500 V DC, flex-cycle and CPR data
+- [LSZH fire-safety cable](https://ouzcable.com/lszh-fire-safety-cable.html): LSZH fire-safety cable — CPR Eca/B2ca, IEC 60332-3, IEC 60754, IEC 61034, IEC 60331
+- [Control & instrumentation cable](https://ouzcable.com/control-instrument-cable.html): Control & instrumentation cable — pair screening, 4–20 mA, VFD motor cable
+- [Building wire & LV cable](https://ouzcable.com/building-wire-cable.html): Building wire & LV cable — BV / BVR / H07V-U/R, 450/750 V, copper mass and resistance data
+
 ## Product scope
 
 - 0.6/1 kV XLPE insulated power cable, 1.5–400 mm², copper or aluminium

@@ -2,6 +2,7 @@
 """data-center-power.html — Data Center Power Chain Cables, 11 languages."""
 
 CFG = {
+    'langs': ['en','ru','es','ar','zh','fr','uk','tr','de','pt','mn'],
     'file': 'data-center-power.html',
     'cta2_href': 'https://ouzcable.com/export.html',
     'title': 'Data Center Power Cables | 35 kV Infeed to Rack, LSZH & Fire-Rated — OUZHI Cable 欧智电缆',
